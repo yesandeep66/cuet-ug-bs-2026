@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUET UG — Business Studies Mock Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --surface: #1e1e2e;
+    --surface2: #252535;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f8;
+    --text2: #9090b0;
+    --text3: #5a5a78;
+    --accent: #7c6af7;
+    --accent2: #a594ff;
+    --green: #22c98a;
+    --green-bg: rgba(34,201,138,0.1);
+    --green-border: rgba(34,201,138,0.3);
+    --red: #f06060;
+    --red-bg: rgba(240,96,96,0.1);
+    --red-border: rgba(240,96,96,0.3);
+    --amber: #f0b429;
+    --amber-bg: rgba(240,180,41,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orbs */
+  .orb1 {
+    position: fixed; top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .orb2 {
+    position: fixed; bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(34,201,138,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hero Header */
+  .hero {
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,106,247,0.12);
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+  }
+  .stat-card {
+    background: rgba(30,30,46,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(124,106,247,0.3); }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-val.green { color: var(--green); }
+  .stat-val.accent { color: var(--accent2); }
+  .stat-lbl { font-size: 11px; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Progress */
+  .progress-wrap {
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .progress-track {
+    flex: 1; height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+  .progress-text { font-size: 12px; color: var(--text3); white-space: nowrap; }
+
+  /* Unit heading */
+  .unit-heading {
+    display: flex; align-items: center; gap: 12px;
+    margin: 36px 0 16px;
+  }
+  .unit-heading-line { flex: 1; height: 1px; background: var(--border); }
+  .unit-heading-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Question card */
+  .qcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.4s, transform 0.2s;
+    animation: fadeup 0.4s ease both;
+  }
+  @keyframes fadeup { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .qcard:hover { border-color: var(--border2); }
+  .qcard.correct-card { border-color: var(--green-border); background: rgba(34,201,138,0.04); }
+  .qcard.wrong-card { border-color: var(--red-border); background: rgba(240,96,96,0.04); }
+
+  .qmeta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .qnum-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+  }
+  .result-badge {
+    display: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+  .result-badge.show { display: inline-block; }
+  .result-badge.correct { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .result-badge.wrong { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+  .qtext {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+
+  .options { display: grid; gap: 8px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text2);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .opt:hover:not(.done) {
+    background: var(--surface2);
+    border-color: rgba(124,106,247,0.3);
+    color: var(--text);
+    transform: translateX(3px);
+  }
+  .opt.done { cursor: default; }
+  .opt.opt-correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green);
+  }
+  .opt.opt-wrong {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red);
+  }
+  .opt.opt-reveal {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green);
+    opacity: 0.7;
+  }
+
+  .opt-label {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .opt-correct .opt-label {
+    background: var(--green); border-color: var(--green); color: #000;
+  }
+  .opt-wrong .opt-label {
+    background: var(--red); border-color: var(--red); color: #fff;
+  }
+  .opt-reveal .opt-label {
+    background: rgba(34,201,138,0.3); border-color: var(--green); color: var(--green);
+  }
+
+  /* Explanation */
+  .explanation {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(124,106,247,0.07);
+    border: 1px solid rgba(124,106,247,0.15);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    display: none;
+  }
+  .explanation.show { display: block; animation: fadeup 0.3s ease; }
+  .explanation.correct-exp { background: rgba(34,201,138,0.06); border-color: rgba(34,201,138,0.2); }
+  .explanation.wrong-exp { background: rgba(240,96,96,0.06); border-color: rgba(240,96,96,0.2); }
+  .exp-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+  .explanation.correct-exp .exp-label { color: var(--green); }
+  .explanation.wrong-exp .exp-label { color: var(--red); }
+
+  /* Score summary (shown at end) */
+  .score-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 18px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .score-panel.show { display: block; animation: fadeup 0.5s ease; }
+  .score-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent2), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .score-label { font-size: 14px; color: var(--text2); margin-bottom: 24px; }
+  .score-remark {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  /* Reset button */
+  .reset-wrap { text-align: center; margin-top: 40px; }
+  .reset-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: rgba(124,106,247,0.4);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); position: static; }
+    .hero { padding: 40px 0 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="orb1"></div>
+<div class="orb2"></div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge"><span></span>Previous Year Questions 2022–2024</div>
+    <h1>CUET UG Business Studies<br>Mock Test</h1>
+    <p>50 questions &nbsp;·&nbsp; +5 correct &nbsp;·&nbsp; −1 wrong &nbsp;·&nbsp; Click any option to reveal the answer & explanation</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-val">50</div>
+      <div class="stat-lbl">Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val green" id="s-attempted">0</div>
+      <div class="stat-lbl">Attempted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val green" id="s-correct">0</div>
+      <div class="stat-lbl">Correct</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val accent" id="s-score">0</div>
+      <div class="stat-lbl">Score</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+    <div class="progress-text" id="prog-text">0 / 50</div>
+  </div>
+
+  <div id="quiz-body"></div>
+
+  <div class="score-panel" id="score-panel">
+    <div class="score-big" id="final-score">0</div>
+    <div class="score-label">out of 250</div>
+    <div class="score-remark" id="final-remark"></div>
+    <div class="score-label" id="final-detail"></div>
+  </div>
+
+  <div class="reset-wrap">
+    <button class="reset-btn" onclick="resetQuiz()">↺ &nbsp;Reset All Answers</button>
+  </div>
+
+  <div class="footer">CUET UG Business Studies · Based on NCERT Class 12 · PYQ 2022–2024</div>
+</div>
+
+<script>
+const questions = [
+  { unit: "Unit 1 — Nature & Significance of Management", q: "Akash Industries installed a waste recycling plant providing employment to many people. Which objective of management is the company achieving?", opts: ["Economic objective","Personal objective","Social objective","Growth objective"], ans: 2, exp: "Social objectives of management relate to the benefits a business provides to society — such as generating employment, protecting the environment, and contributing to community welfare. Installing a recycling plant and creating jobs are classic social objectives." },
+  { unit: "", q: "Management is considered a multi-dimensional concept because it involves management of:", opts: ["Work, workers and workplace","Work, workers and organisation","Work, workers and environment","Work, workers and customers"], ans: 1, exp: "Management is multi-dimensional because it covers: (1) Management of Work — getting tasks done, (2) Management of Workers — handling human resources, and (3) Management of Organisation — managing the structure. These three dimensions are the standard NCERT explanation." },
+  { unit: "", q: "Which characteristic of management states that the principles of management can be applied to all types of organisations?", opts: ["Management is dynamic","Management is universal","Management is intangible","Management is goal-oriented"], ans: 1, exp: "Universality of management means that management principles are applicable to all organisations — business, non-business, government, military, hospitals, etc. This is a key feature highlighted in CUET PYQs." },
+  { unit: "", q: "\"Management is the process of designing and maintaining an environment in which individuals, working together in groups, efficiently accomplish selected aims.\" Who gave this definition?", opts: ["Peter Drucker","Harold Koontz","Henry Fayol","F.W. Taylor"], ans: 1, exp: "This famous definition is attributed to Harold Koontz, who emphasised the environmental and group context of management. Peter Drucker focused on objectives; Fayol gave the classical functions of management." },
+  { unit: "", q: "At which level of management does a Production Manager operate?", opts: ["Top level","Lower level","Middle level","Operational level"], ans: 2, exp: "Middle-level management includes departmental heads and managers like Production Manager, Sales Manager, Finance Manager, etc. They act as a link between top-level and operational/lower-level management." },
+  { unit: "Unit 2 — Principles of Management", q: "Which principle of management is violated when an employee receives orders from more than one superior?", opts: ["Division of work","Unity of direction","Unity of command","Scalar chain"], ans: 2, exp: "Unity of Command (Fayol's principle) states that each employee should receive orders from only one superior. When violated, it causes confusion, conflict of interest, and undermines authority. This is one of the most-tested Fayol principles in CUET." },
+  { unit: "", q: "\"There should be a place for everything and everything should be in its place.\" This refers to which principle of Fayol?", opts: ["Equity","Order","Discipline","Initiative"], ans: 1, exp: "Fayol's principle of Order states that there should be a proper arrangement of resources — both material and social. The classic quote 'a place for everything and everything in its place' directly defines this principle." },
+  { unit: "", q: "Taylor's concept of 'Functional Foremanship' is an extension of which principle?", opts: ["Unity of command","Division of work","Scalar chain","Discipline"], ans: 1, exp: "Taylor's Functional Foremanship divides the role of a single foreman into 8 specialists. This is an extension of Division of Work (specialisation), where each person focuses on one specific function to improve efficiency." },
+  { unit: "", q: "XYZ Ltd. takes workers into confidence before making important decisions. Workers and management share equal responsibility. Which principle of management is highlighted?", opts: ["Authority and responsibility","Equity","Scalar chain","Initiative"], ans: 3, exp: "Initiative means allowing employees to think independently, contribute ideas, and take initiative. When workers are taken into confidence and encouraged to share responsibility in decisions, it reflects the principle of Initiative as per Fayol." },
+  { unit: "", q: "Which of the following is NOT a principle given by F.W. Taylor?", opts: ["Science not rule of thumb","Harmony not discord","Cooperation not individualism","Esprit de corps"], ans: 3, exp: "Esprit de corps (union is strength) is one of Fayol's 14 principles, not Taylor's. Taylor's scientific management principles include: Science not rule of thumb, Harmony not discord, Cooperation not individualism, and Maximum output." },
+  { unit: "Unit 3 — Business Environment", q: "\"Online booking of air tickets\" is an example of which dimension of business environment?", opts: ["Economic dimension","Legal dimension","Social dimension","Technological dimension"], ans: 3, exp: "Online booking is powered by technology — the internet, databases, and payment systems. This falls under the Technological dimension of business environment, which covers advancements in technology that affect how businesses operate." },
+  { unit: "", q: "Which of the following is a part of the social environment?", opts: ["Stock market indices","Computerised information kiosks","Customs and traditions","Relationship with foreign countries"], ans: 2, exp: "Social environment includes factors like customs, traditions, values, beliefs, literacy levels, and social trends that affect business. Stock market = economic; kiosks = technological; foreign relations = political." },
+  { unit: "", q: "Many companies use AI to increase effectiveness and efficiency. This reflects which importance of business environment?", opts: ["Identifying opportunities","Identifying threats","Coping with rapid changes","Continuous learning"], ans: 0, exp: "Using AI represents a business identifying and leveraging a technological opportunity from the environment. Scanning the environment helps businesses spot emerging technologies and trends as growth opportunities." },
+  { unit: "", q: "Liberalisation, Privatisation and Globalisation (LPG) reforms in India were introduced in:", opts: ["1990","1991","1992","1993"], ans: 1, exp: "The landmark LPG reforms in India were introduced in 1991 under Finance Minister Dr. Manmohan Singh during P.V. Narasimha Rao's government. This is a frequently tested fact in CUET Business Studies." },
+  { unit: "", q: "Which of the following is NOT a feature of demonetisation?", opts: ["Old currency notes ceased to be legal tender","It aimed to curb black money","It was introduced in 2016","It reduced foreign direct investment"], ans: 3, exp: "Demonetisation (Nov 2016) rendered old ₹500 and ₹1000 notes invalid, aimed to curb black money, counterfeit currency, and terrorism financing. It did NOT directly reduce FDI — that claim is incorrect, making it the right 'NOT' answer." },
+  { unit: "Unit 4 — Planning", q: "Which of the following is the FIRST step in the planning process?", opts: ["Setting objectives","Developing premises","Identifying alternatives","Evaluating alternatives"], ans: 0, exp: "The planning process begins with Setting Objectives — defining what the organisation wants to achieve. Only after objectives are clear can managers develop premises, identify alternatives, and evaluate them. This sequence is directly from NCERT Class 12." },
+  { unit: "", q: "A plan that is used repeatedly and provides a guide for routine decisions is called:", opts: ["Single-use plan","Standing plan","Objective","Budget"], ans: 1, exp: "Standing plans are designed for repeated use — they cover routine, repetitive situations. Examples include policies, procedures, rules, and methods. Single-use plans (budgets, programmes) are for specific one-time events." },
+  { unit: "", q: "\"Planning is looking ahead and controlling is looking back.\" This statement is:", opts: ["Correct","Incorrect","Partially correct","Misleading"], ans: 0, exp: "This statement is correct. Planning is a forward-looking function — it sets future goals and strategies. Controlling is backward-looking — it measures actual performance against set standards and takes corrective action." },
+  { unit: "", q: "Which limitation of planning states that managers may resist change and stick to established plans even when conditions change?", opts: ["Planning leads to rigidity","Planning involves huge costs","Planning is a time-consuming process","Planning does not guarantee success"], ans: 0, exp: "Planning leads to rigidity is the limitation where managers become so committed to existing plans that they resist adapting to new circumstances. This inflexibility can be harmful in dynamic environments." },
+  { unit: "", q: "A strategy is a type of:", opts: ["Single-use plan","Standing plan","Budget","Programme"], ans: 1, exp: "Strategy is a standing plan — it is a comprehensive plan that provides overall direction to the organisation. Unlike budgets or programmes (single-use), strategies guide repeated long-term decision-making." },
+  { unit: "Unit 5 — Organising", q: "The concept considered as the \"common thread\" running through purchase, production, sales and finance to ensure continuity is:", opts: ["Communication","Directing","Coordination","Organising"], ans: 2, exp: "Coordination is described as the 'essence of management' and the common thread that binds all departments. It ensures that purchase, production, sales, and finance work in sync towards common goals." },
+  { unit: "", q: "Which of the following is NOT an advantage of functional organisation?", opts: ["Specialisation","Easy coordination across departments","Economies of scale","Better supervision"], ans: 1, exp: "Easy coordination across departments is actually a disadvantage of functional organisation — coordination between departments becomes difficult as each functional head focuses only on their area. Specialisation and economies of scale ARE advantages." },
+  { unit: "", q: "Delegation of authority means:", opts: ["Transfer of responsibility to subordinate","Transfer of authority to subordinate","Both authority and responsibility are transferred","Neither authority nor responsibility is transferred"], ans: 1, exp: "Delegation involves granting authority to subordinates to act within defined limits. Importantly, responsibility cannot be delegated — the delegating manager remains accountable. Only authority is transferred downward." },
+  { unit: "", q: "Which principle states that a subordinate should be accountable to only one superior?", opts: ["Parity of authority and responsibility","Unity of command","Scalar chain","Span of management"], ans: 1, exp: "Unity of command ensures each subordinate is accountable to only one superior, preventing confusion and conflict of authority. This principle applies in both Fayol's principles and organising concepts." },
+  { unit: "", q: "Decentralisation is an extension of:", opts: ["Coordination","Delegation","Planning","Organising"], ans: 1, exp: "Decentralisation is an extension of delegation. While delegation is the process of transferring authority to an individual, decentralisation refers to the systematic dispersal of authority throughout the organisation." },
+  { unit: "Unit 6 — Staffing", q: "Which source of recruitment is more economical and provides reliable information about candidates?", opts: ["External sources","Internal sources","Campus recruitment","Advertisement"], ans: 1, exp: "Internal sources (promotions, transfers) are more economical since they save advertising and training costs. They also provide reliable information as the employee's track record is already known." },
+  { unit: "", q: "The purpose of induction/orientation is:", opts: ["To evaluate employee performance","To familiarise the new employee with the organisation","To train the employee for promotion","To identify training needs"], ans: 1, exp: "Induction/Orientation is the process of introducing a new employee to the organisation — its culture, policies, colleagues, and work environment. It helps reduce anxiety and enables the new hire to settle in quickly." },
+  { unit: "", q: "Which of the following is an on-the-job training method?", opts: ["Vestibule training","Case study method","Apprenticeship training","Role playing"], ans: 2, exp: "Apprenticeship training is an on-the-job method where the trainee learns by working alongside an experienced employee. Vestibule training, case studies, and role playing are off-the-job training methods." },
+  { unit: "", q: "Performance appraisal is a part of which function?", opts: ["Planning","Organising","Staffing","Directing"], ans: 2, exp: "Performance appraisal — the evaluation of employee performance — is a key component of the Staffing function. It helps management identify training needs, determine promotions, and give feedback." },
+  { unit: "", q: "The process of choosing the most suitable candidate from the pool of applicants is called:", opts: ["Recruitment","Selection","Placement","Induction"], ans: 1, exp: "Selection is the process of choosing the best candidate from the pool created through recruitment. Recruitment is about attracting applicants; selection is about filtering and choosing the most suitable one." },
+  { unit: "Unit 7 — Directing", q: "Which element of directing ensures smooth operation across departments?", opts: ["Supervision","Motivation","Leadership","Communication"], ans: 0, exp: "Supervision involves overseeing the work of subordinates and ensuring tasks are performed correctly. Among the elements of directing, supervision directly ensures smooth day-to-day operation at the ground level." },
+  { unit: "", q: "Abraham Maslow's hierarchy of needs, from lowest to highest, begins with:", opts: ["Safety needs","Social needs","Physiological needs","Esteem needs"], ans: 2, exp: "Maslow's hierarchy (bottom to top): Physiological → Safety → Social (belonging) → Esteem → Self-actualisation. Physiological needs (food, water, shelter) are the most basic and must be satisfied first." },
+  { unit: "", q: "Which theory of motivation is based on the relationship between performance and reward?", opts: ["Maslow's theory","Herzberg's two-factor theory","Vroom's expectancy theory","McGregor's Theory X"], ans: 2, exp: "Vroom's Expectancy Theory states that motivation depends on the expected outcome — employees are motivated when they believe effort leads to performance, and performance leads to a valued reward. It's a process theory." },
+  { unit: "", q: "A leader who consults subordinates before making decisions follows which style of leadership?", opts: ["Autocratic","Democratic","Laissez-faire","Bureaucratic"], ans: 1, exp: "Democratic (participative) leadership involves consulting subordinates, welcoming their input, and making decisions collaboratively. Autocratic leaders decide alone; laissez-faire leaders give complete freedom to subordinates." },
+  { unit: "", q: "Communication that flows from superior to subordinate is called:", opts: ["Upward communication","Horizontal communication","Downward communication","Diagonal communication"], ans: 2, exp: "Downward communication flows from higher levels (superiors) to lower levels (subordinates) — e.g., orders, instructions, policies. Upward is from subordinates to superiors; horizontal is between peers." },
+  { unit: "Unit 8 — Controlling", q: "Which step of the controlling process comes AFTER measuring actual performance?", opts: ["Setting performance standards","Comparing performance with standards","Taking corrective action","Analysing deviations"], ans: 1, exp: "Controlling steps: (1) Set standards → (2) Measure actual performance → (3) Compare with standards → (4) Analyse deviations → (5) Take corrective action. After measuring, the next step is comparison with standards." },
+  { unit: "", q: "\"Management by Exception\" means:", opts: ["Managing only exceptional employees","Focusing on significant deviations from standards","Applying different standards for different employees","Controlling only top-level decisions"], ans: 1, exp: "Management by Exception (MBE) is a principle where managers focus only on significant deviations from standards rather than checking every minor variance. Routine matters are handled at lower levels; exceptions reach top management." },
+  { unit: "", q: "Which of the following is NOT a technique of managerial control?", opts: ["Break-even analysis","PERT and CPM","Budgetary control","On-the-job training"], ans: 3, exp: "On-the-job training is a staffing technique, not a controlling technique. Control techniques include budgetary control, break-even analysis, PERT/CPM, ratio analysis, and management audit." },
+  { unit: "", q: "Controlling is closely linked with which function of management?", opts: ["Organising","Staffing","Planning","Directing"], ans: 2, exp: "Controlling and Planning are inseparable — planning sets the standards, and controlling measures performance against those standards. Planning is forward-looking; controlling checks if the plan was executed correctly." },
+  { unit: "", q: "A budget is a:", opts: ["Qualitative statement of expected results","Quantitative statement of expected results","Statement of past performance","Statement of future profits only"], ans: 1, exp: "A budget is a quantitative (numerical) statement of expected results for a defined future period. It is expressed in financial or numerical terms and serves as both a planning and controlling tool." },
+  { unit: "Unit 9 — Financial Management", q: "The primary objective of financial management is:", opts: ["Profit maximisation","Wealth maximisation","Sales maximisation","Cost minimisation"], ans: 1, exp: "Wealth maximisation (shareholder value maximisation) is considered the primary objective of financial management as it considers long-term value, risk, and time value of money — unlike profit maximisation which is short-term." },
+  { unit: "", q: "Debt is _______ but more _______ for a business because payment of interest and return of principal is obligatory.", opts: ["Cheap; risky","Costly; safe","Flexible; stable","Permanent; volatile"], ans: 0, exp: "Debt (borrowed funds) is cheaper than equity because interest is tax-deductible. However, it is riskier because the firm is legally obligated to pay interest and repay principal regardless of profitability." },
+  { unit: "", q: "Which of the following is NOT a factor affecting the capital structure?", opts: ["Cash flow position","Nature of business","Control considerations","Size of the management"], ans: 3, exp: "Factors affecting capital structure include: cash flow position, nature of business, control considerations, flexibility, cost of debt vs equity, and floatation costs. 'Size of management' is not a recognised factor." },
+  { unit: "", q: "Working capital refers to:", opts: ["Fixed assets minus current liabilities","Current assets minus current liabilities","Total assets minus total liabilities","Long-term assets minus short-term debts"], ans: 1, exp: "Working capital = Current Assets − Current Liabilities. It represents the funds available for day-to-day operations. Adequate working capital ensures smooth functioning of the business." },
+  { unit: "", q: "A company paying regular dividends irrespective of earnings follows which dividend policy?", opts: ["Residual dividend policy","Stable dividend policy","Irregular dividend policy","No dividend policy"], ans: 1, exp: "Stable dividend policy means the company pays a fixed/consistent dividend regardless of year-to-year profit fluctuations. It signals financial strength and reliability to investors." },
+  { unit: "Unit 10 — Marketing Management", q: "The concept that focuses on the needs and wants of the customer rather than the product is called:", opts: ["Product concept","Production concept","Marketing concept","Selling concept"], ans: 2, exp: "The Marketing concept is customer-oriented — it starts with identifying customer needs and then creates products/services to satisfy them. In contrast, production and product concepts are company/product-oriented." },
+  { unit: "", q: "\"Branding\" helps in:", opts: ["Lowering the price of products","Creating product differentiation","Reducing packaging costs","Eliminating advertising"], ans: 1, exp: "Branding helps businesses differentiate their products from competitors. A strong brand builds customer loyalty, enables premium pricing, and makes the product easily identifiable — key benefits highlighted in NCERT." },
+  { unit: "", q: "Which of the following is part of the \"Place\" element of the marketing mix?", opts: ["Advertising","Pricing strategy","Channel of distribution","Product features"], ans: 2, exp: "Place (in the 4 Ps) refers to how a product reaches the customer — this includes channels of distribution (wholesalers, retailers, agents), warehousing, and logistics. Advertising = Promotion; Pricing = Price." },
+  { unit: "", q: "A market in which buyers and sellers communicate through internet is called:", opts: ["Consumer market","E-commerce market","Industrial market","Reseller market"], ans: 1, exp: "E-commerce market (electronic market) involves transactions conducted over the internet. Both buyers and sellers interact digitally, without physical presence — e.g., Amazon, Flipkart." },
+  { unit: "", q: "Personal selling is most effective when:", opts: ["The product is low-priced and sold in large quantities","The product is complex and requires demonstration","The target audience is very large","Mass media advertising is sufficient"], ans: 1, exp: "Personal selling works best for complex, high-value products (like industrial machinery, insurance, real estate) that need explanation, customisation, or demonstration. It allows direct interaction and persuasion." },
+];
+
+let state = {};
+let attempted = 0, correct = 0;
+const labels = ['A','B','C','D'];
+
+function updateStats() {
+  const wrong = attempted - correct;
+  const score = correct * 5 - wrong * 1;
+  document.getElementById('s-attempted').textContent = attempted;
+  document.getElementById('s-correct').textContent = correct;
+  document.getElementById('s-score').textContent = score;
+  document.getElementById('prog').style.width = Math.round((attempted / 50) * 100) + '%';
+  document.getElementById('prog-text').textContent = attempted + ' / 50';
+
+  if (attempted === 50) {
+    const panel = document.getElementById('score-panel');
+    document.getElementById('final-score').textContent = score;
+    let remark = '', detail = '';
+    if (score >= 200) { remark = '🏆 Exam Ready!'; detail = 'Outstanding performance — you are well prepared for CUET!'; }
+    else if (score >= 150) { remark = '✅ Good Performance'; detail = 'Revise a few weak units and you are exam ready!'; }
+    else if (score >= 100) { remark = '📖 Average — Keep Studying'; detail = 'Focus on PYQ chapters and NCERT revision.'; }
+    else { remark = '💪 Needs More Practice'; detail = 'Revisit NCERT basics and retry this test.'; }
+    document.getElementById('final-remark').textContent = remark;
+    document.getElementById('final-detail').textContent = detail;
+    panel.classList.add('show');
+  }
+}
+
+function choose(qIdx, oIdx) {
+  if (state[qIdx] !== undefined) return;
+  state[qIdx] = oIdx;
+  attempted++;
+  const isCorrect = oIdx === questions[qIdx].ans;
+  if (isCorrect) correct++;
+  updateStats();
+
+  const card = document.getElementById('qcard-' + qIdx);
+  card.classList.add(isCorrect ? 'correct-card' : 'wrong-card');
+
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach((el, i) => {
+    el.classList.add('done');
+    if (i === questions[qIdx].ans) {
+      el.classList.add(oIdx === i ? 'opt-correct' : 'opt-reveal');
+    } else if (i === oIdx && !isCorrect) {
+      el.classList.add('opt-wrong');
+    }
+  });
+
+  const badge = card.querySelector('.result-badge');
+  badge.textContent = isCorrect ? '+5 Correct ✓' : '−1 Wrong ✗';
+  badge.classList.add('show', isCorrect ? 'correct' : 'wrong');
+
+  const exp = card.querySelector('.explanation');
+  exp.classList.add('show', isCorrect ? 'correct-exp' : 'wrong-exp');
+}
+
+function resetQuiz() {
+  state = {}; attempted = 0; correct = 0;
+  document.getElementById('score-panel').classList.remove('show');
+  updateStats();
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const body = document.getElementById('quiz-body');
+  let html = '';
+  let lastUnit = '';
+  questions.forEach((q, qi) => {
+    if (q.unit && q.unit !== lastUnit) {
+      html += `<div class="unit-heading">
+        <div class="unit-heading-line"></div>
+        <div class="unit-heading-text">${q.unit}</div>
+        <div class="unit-heading-line"></div>
+      </div>`;
+      lastUnit = q.unit;
+    }
+    html += `<div class="qcard" id="qcard-${qi}" style="animation-delay:${qi * 0.02}s">
+      <div class="qmeta">
+        <div class="qnum-badge">Q${qi + 1} of 50</div>
+        <div class="result-badge" id="badge-${qi}"></div>
+      </div>
+      <div class="qtext">${q.q}</div>
+      <div class="options">`;
+    q.opts.forEach((o, oi) => {
+      html += `<div class="opt" onclick="choose(${qi},${oi})">
+        <div class="opt-label">${labels[oi]}</div>
+        <span>${o}</span>
+      </div>`;
+    });
+    html += `</div>
+      <div class="explanation" id="exp-${qi}">
+        <div class="exp-label">Explanation</div>
+        ${q.exp}
+      </div>
+    </div>`;
+  });
+  body.innerHTML = html;
+}
+
+renderQuiz();
+updateStats();
+</script>
+</body>
+</html>
